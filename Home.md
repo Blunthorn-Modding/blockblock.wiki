@@ -47,34 +47,26 @@ This section contains the message that gets displayed for each locking category.
 **Default config:**<br>
 ```properties
 # BlockBlock Config
-
-# MESSAGES
-# The value of 'objectIdPlaceholder' will get replaced with the translated object name.
-objectIdPlaceholder={OBJECT}
-messageBreaking=You do not have {OBJECT} unlocked!
-messagePlacement=You do not have {OBJECT} unlocked!
-messageBlockInteraction=You do not have {OBJECT} unlocked!
-messageEntityInteraction=You do not have {OBJECT} unlocked!
-messageEntityDrop=You do not have {OBJECT} unlocked!
-messageItemUsage=You do not have {OBJECT} unlocked!
-messageRecipeUsage=You do not have {OBJECT} unlocked!
-
-# GENERAL
-# Whether the user will get the messages listed above or not
+# Whether the user will get notified when they attempt a locked action
 displayMessagesToUser=true
 # If true, players in creative will not be affected by locked objects
 creativeBypassesRestrictions=true
+# If true, operators will not be affected by locked objects
+operatorBypassesRestrictions=false
 # If true, a locked block in category 'breaking' will become unbreakable by mining with hand/tool
-breakingLockedPreventsBreaking=false
-# This value determines how much longer it takes when trying to break a block that is locked.
-# Higher is slower. Value should be at least 0. Calculation: deltaBreakTime / lockedBreakTimeModifier
-lockedBreakTimeModifier=5.0
+breakingLockedPreventsBreaking=true
+# The placeholder used in the lang files. Only change if you are also adding/replacing lang files.
+objectIdPlaceholder={OBJECT}
 
 ```
 
 ### blockblock/blockblock_default_values.json
 Contains the values that get assigned to a player when first joining the world. Here you'll find the categories that you can lock things in. Simply add the object or tag you want to lock to the category you want to lock it behind. By default it will generate with empty lists, however, below you'll find a small example.<br>
-Keep in mind, tags need to be preceded with a `#`!
+You can add:
+* Object ID's (i.e. `minecraft:oak_planks`)
+* Tags (i.e. `#minecraft:wool`)
+* Wildcards (i.e. minecraft:*_planks`)
+    * Wildcards are an alternative to tags. In the example above, this will target all plank types. Can be useful if some mods don't add their blocks to existing tags, or if you want to target an entire mod at once (`minecraft:*` will target **_everything_** from the vanilla game).
 ```json
 {
   "breaking": [
