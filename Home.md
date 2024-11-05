@@ -16,19 +16,22 @@ Here you'll find what each each category will do when an object is locked within
     * Food
     * Potions
     * Totems of Undying
-* **Crafting Recipe:** Can contain items. Will prevent crafting of items. Works for the crafting bench, player inventory crafting grid and the smithing table.
+* **Crafting Recipe:** Can contain items. Will prevent crafting of items. Works for the crafting bench, player inventory crafting grid, smithing table and anvil.
 
 ## Commands
 Operators can use the following commands:<br>
-`/bb lock [LOCK_TYPE] [TARGET] [TAG/OBJECT_ID]` will lock a tag or object in the given lock category.<br>
-`/bb unlock [LOCK_TYPE] [TARGET] [TAG/OBJECT_ID]` will unlock a tag or object in the given lock category.<br>
+`/bb lock [LOCK_TYPE] [TARGET] [-f] [TAG/OBJECT_ID]` will lock a tag or object in the given lock category.<br>
+`/bb unlock [LOCK_TYPE] [TARGET] [-f] [TAG/OBJECT_ID]` will unlock a tag or object in the given lock category.<br>
 `/bb reset [TARGET] [WIPE]` will either reset the target player(s) to the default values, or remove all restrictions depending on the `wipe` argument. The `wipe` argument is optional. If left out, will just reset to default values. <br>
 `/bb reload` reloads the config and the default values file.<br>
 `/bb block_info` gives you the block you're currently looking at (up to 20 blocks away), and will also tell you the structure you are currently in. You can click to copy the ID's it gives you.<br>
 <br>
-`[LOCK_TYPE]` can be one of these values: `[block_interaction | breaking | placement | crafting_recipe | entity_drop | entity_interaction | item_usage]` <br>
+`[LOCK_TYPE]` can be one of these values: `[block_interaction | breaking | placement | crafting_recipe | entity_drop | entity_interaction | item_usage]`. When using the `unlock` command, `all` is also an option, which will unlock the object in all categories. <br>
 `[TARGET]` is the player(s) you want to lock/unlock something for. Supports @x targets or a specific player.<br>
-`[TAG/OBJECT_ID]` can be either an object id (i.e. `minecraft:grass_block`) or a tag (i.e. `#minecraft:wool`). Other modded ID's or tags are supported<br> <br>**IMPORTANT:** while you can lock any modded object, if mods use their own systems to do things like handling interaction it will not actually lock it properly. This mod relies on the vanilla implementations. However, there are mod integrations planned. If you REALLY want an integration for a mod, please [open an issue](https://github.com/WouterB15/blockblock/issues/new) stating which mod, and what part does not work as expected.
+`[-f]` is an optional argument. When included, it will not check the the object entered exists in the given category.<br>
+`[TAG/OBJECT_ID]` can be either an object id (i.e. `minecraft:grass_block`) or a tag (i.e. `#minecraft:wool`). Other modded ID's or tags are supported<br> 
+
+<br>**IMPORTANT:** This mod relies mianly on the [Fabric Events](https://fabricmc.net/wiki/tutorial:event_index). It's possible mods implement their own systems, which might cause BlockBlock not to register it. This is primarily an issue for mods that add their own GUI's. This can be worked around by creating addon mods using our BlunthornAPI. Check out our own [StorageBlock Addon](https://github.com/Blunthorn-Modding/storageblock) ([source](https://github.com/Blunthorn-Modding/storageblock)) as an example. To get started with a new addon mod, you can checkout the [BlunthornAPI Wiki](https://github.com/Blunthorn-Modding/BlunthornAPI/wiki)
 
 ## Configs
 ### blockblock/blockblock_config.properties
