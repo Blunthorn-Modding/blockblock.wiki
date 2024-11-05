@@ -35,14 +35,11 @@ Operators can use the following commands:<br>
 
 ## Configs
 ### blockblock/blockblock_config.properties
-**MESSAGES**<br>
-This section contains the message that gets displayed for each locking category. If you want to display the _translated_ object name, use whichever value is set in the `objectIdPlaceholder` field as a placeholder. By default this is `{OBJECT}`.<br>
-<br>
-**GENERAL**<br>
 `displayMessageToUser` - [true/false] - Whether messages are displayed above the hotbar to the user when an object is locked.<br>
 `creativeBypassesRestrictions` - [true/false] - Whether players in creative mode are affected by locked objects or not.<br>
+`operatorBypassesRestrictions` - [true/false] - Whether operators are affected by locked objects or not.<br>
 `breakingLockedPreventsBreaking` - [true/false] - Whether blocks that are marked as locked in the `breaking` category are unbreakable for that player. This means that any attempt to mine a block using a hand or tool will never succeed. TNT can still be used, but will not yield drops.<br>
-`lockedBreakTimeModifier` - [float] - This value controls how much slower it will be to mine locked blocks in the breaking category. Higher values are slower. Setting this to `0` will result in instant mining. Always keep this value above `0`.
+`objectIdPlaceholder` - [String] - The string used as a placeholder in the lang files. Don't touch unless you're also changing the lang files.
 <br>
 **Default config:**<br>
 ```properties
@@ -74,7 +71,8 @@ You can add:
     "#minecraft:wool"
   ],
   "placement": [
-    "minecraft:tnt"
+    "minecraft:tnt",
+    "minecrafT:*_planks"
   ],
   "block_interaction": [
     "minecraft:furnace"
